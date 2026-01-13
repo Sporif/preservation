@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, utils, ... }:
 
 let
   inherit (import ./lib.nix { inherit lib; })
@@ -135,6 +135,15 @@ let
             By default, `bind` and `X-fstrim.notrim` are added,
             use `mkForce` to override these if needed.
             See also {manpage}`fstrim(8)`.
+          '';
+        };
+        mountConfig = lib.mkOption {
+          type = lib.types.attrsOf utils.systemdUtils.unitOptions.unitOption;
+          default = {};
+          description = ''
+            Specify attributes that correspond to options in the `[Mount]` section
+            of a mount unit.  See {manpage}`systemd.mount(5)` for details.
+            These options are only used when {option}`how` is set to `bindmount`.
           '';
         };
         createLinkTarget = lib.mkOption {

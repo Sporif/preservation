@@ -405,6 +405,7 @@ rec {
           directoryConfig.directory
         ];
         unitConfig.DefaultDependencies = "no";
+        mountConfig = directoryConfig.mountConfig;
         conflicts = [ "umount.target" ];
         wantedBy =
           if forInitrd then
